@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}InterviewIQ{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#e6f3ff',
+                            100: '#cce7ff',
+                            200: '#99ceff',
+                            300: '#66b5ff',
+                            400: '#339cff',
+                            500: '#0083ff',
+                            600: '#0066cc',
+                            700: '#004d99',
+                            800: '#003366',
+                            900: '#001a33',
+                        },
+                        secondary: {
+                            50: '#f3e8ff',
+                            100: '#e6d1ff',
+                            200: '#cca3ff',
+                            300: '#b374ff',
+                            400: '#9946ff',
+                            500: '#8017ff',
+                            600: '#6613cc',
+                            700: '#4d0f99',
+                            800: '#330b66',
+                            900: '#1a0733',
+                        },
+                        accent: {
+                            500: '#ff6b6b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 15px rgba(0, 131, 255, 0.3)',
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.1)',
+                        'float': '0 15px 30px rgba(0, 0, 0, 0.1)',
+                    },
+                    transitionProperty: {
+                        'height': 'height',
+                        'spacing': 'margin, padding',
+                        'transform': 'transform',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f8fafc 0%, #e6f3ff 100%);
+            font-family: 'Poppins', sans-serif;
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #0083ff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+        }
+        .btn {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(0, 131, 255, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 131, 255, 0.4);
+        }
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: linear-gradient(to bottom right, white, #f8fafc);
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 131, 255, 0.15);
+        }
+        .testimonial-card {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: linear-gradient(to bottom right, white, #f8fafc);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 131, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #0083ff 0%, #8017ff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .blob {
+            position: absolute;
+            opacity: 0.1;
+            z-index: 0;
+            filter: blur(40px);
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        .icon-box {
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover .icon-box {
+            transform: scale(1.1);
+            background-color: #0066cc;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg relative z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="/" class="flex items-center">
+                            <svg class="h-10 w-10 text-primary-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 14C8 14 9.5 16 12 16C14.5 16 16 14 16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 9H9.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M15 9H15.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="ml-3 text-2xl font-bold text-gray-900">InterviewIQ</span>
+                        </a>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center">
+                        <a href="{% url "core:home" %}" class="nav-link border-primary-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Home</a>
+                        <a href="{% url "core:faq" %}" class="nav-link border-transparent text-gray-500 hover:text-primary-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">FAQ</a>
+                        <a href="{% url "core:accessibility" %}" class="nav-link border-transparent text-gray-500 hover:text-primary-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Accessibility</a>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+              {% if user.is_authenticated %}
+    {% if user.is_staff %}
+        <a href="#" class="nav-link mr-4 text-sm font-medium text-primary-600 hover:text-primary-800">HR Dashboard</a>
+    {% else %}
+        <a href="{% url "candidate:dashboard" %}" class="nav-link mr-4 text-sm font-medium text-primary-600 hover:text-primary-800">Candidate Dashboard</a>
+    {% endif %}
+    <a href="{% url 'core:logout' %}" class="btn px-4 py-2 border border-transparent rounded-md text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">Sign out</a>
+{% else %}
+    <a href="{% url 'core:login' %}" class="nav-link mr-4 text-sm font-medium text-primary-600 hover:text-primary-800">Sign in</a>
+    <a href="{% url 'core:register' %}" class="btn px-4 py-2 border border-transparent rounded-md text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">Register</a>
+{% endif %}
+                </div>
+                <div class="-mr-2 flex items-center sm:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="hidden sm:hidden" id="mobile-menu">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="{% url "core:home" %}" class="bg-primary-50 border-primary-500 text-primary-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">Home</a>
+                <a href="{% url "core:faq" %}"class="border-transparent text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">FAQ</a>
+                <a href="{% url "core:accessibility" %}" class="border-transparent text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800 block pl-3 pr-4 py-2 border-l-4 text-base font-medium">Accessibility</a>
+                {% if user.is_authenticated %}
+    {% if user.is_staff %}
+        <a href="#" class="nav-link mr-4 text-sm font-medium text-primary-600 hover:text-primary-800">HR Dashboard</a>
+    {% else %}
+        <a href="{% url "candidate:dashboard" %}" class="nav-link mr-4 text-sm font-medium text-primary-600 hover:text-primary-800">Candidate Dashboard</a>
+    {% endif %}
+    <a href="{% url 'core:logout' %}" class="btn px-4 py-2 border border-transparent rounded-md text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">Sign out</a>
+{% else %}
+    <a href="{% url 'core:login' %}" class="nav-link mr-4 text-sm font-medium text-primary-600 hover:text-primary-800">Sign in</a>
+    <a href="{% url 'core:register' %}" class="btn px-4 py-2 border border-transparent rounded-md text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">Register</a>
+{% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <!-- Footer -->
+    <footer class="bg-gray-900 mt-12">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">InterviewIQ</h3>
+                    <p class="text-gray-400 text-sm">
+                        The smart way to prepare for your next job interview with AI-powered coaching.
+                    </p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Features</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Testimonials</a></li>
+                        <li><a href="{% url "core:faq" %}" class="text-gray-400 hover:text-white transition-colors text-sm">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Cookie Policy</a></li>
+                        <li><a href="{% url "core:accessibility" %}" class="text-gray-400 hover:text-white transition-colors text-sm">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-gray-800">
+                <p class="text-center text-sm text-gray-400">
+                    © 2025 InterviewIQ. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+            
+            this.setAttribute('aria-expanded', !isExpanded);
+            menu.classList.toggle('hidden');
+            
+            // Toggle between menu and close icons
+            const svgs = this.querySelectorAll('svg');
+            svgs.forEach(svg => svg.classList.toggle('hidden'));
+            svgs.forEach(svg => svg.classList.toggle('block'));
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobile-menu');
+            const button = document.getElementById('mobile-menu-button');
+            
+            if (!menu.contains(event.target) && event.target !== button && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                button.setAttribute('aria-expanded', 'false');
+                
+                // Reset icons
+                const svgs = button.querySelectorAll('svg');
+                svgs[0].classList.remove('hidden');
+                svgs[0].classList.add('block');
+                svgs[1].classList.remove('block');
+                svgs[1].classList.add('hidden');
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,644 @@
+{% extends "core/base.html" %}
+
+{% block title %}Interview Session{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+    }
+    .video-container video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .body-language-feedback {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        background: rgba(0,0,0,0.7);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+    .resume-upload {
+        background: rgba(255,255,255,0.9);
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    .feedback-message {
+        background: #e6f3ff;
+        border-left: 4px solid #2563eb;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 4px;
+    }
+    .feedback-message ul {
+        list-style-type: disc;
+        margin-left: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <!-- Interview Header -->
+        <div class="px-6 py-4 bg-gradient-to-r from-primary-500 to-primary-600">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold text-white">{{ interview.get_interview_type_display }} Interview</h1>
+                    <p class="text-primary-100">{{ interview.get_difficulty_display }} Level</p>
+                </div>
+                <div class="text-white">
+                    <span class="text-xl font-bold" id="timer">00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interview Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+            <!-- Question Area -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Resume Upload -->
+                <div class="resume-upload">
+                    <h2 class="text-lg font-bold text-gray-800 mb-2">Upload Resume</h2>
+                    <form id="resumeUploadForm" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" class="mb-2">
+                        <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white py-2 px-4 rounded-lg">
+                            Upload Resume
+                        </button>
+                    </form>
+                    <p id="resumeStatus" class="text-sm text-gray-600 mt-2"></p>
+                </div>
+
+                {% if interview.mode == 'video' or interview.mode == 'audio' %}
+                <div class="video-container bg-black rounded-lg">
+                    <video id="userVideo" autoplay muted playsinline></video>
+                    <div class="body-language-feedback hidden" id="bodyLanguageFeedback">
+                        Body Language: <span id="bodyLanguageText">Analyzing...</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Current Question</h2>
+                    <div class="bg-white border border-gray-200 rounded-lg p-6 min-h-40">
+                        <p class="text-lg text-gray-800" id="currentQuestion">
+                            {% if interview.questions %}{{ interview.questions.0 }}{% else %}Please upload a resume to start the interview.{% endif %}
+                        </p>
+                    </div>
+                    <div id="answerFeedback" class="feedback-message hidden"></div>
+                </div>
+
+                {% if interview.mode == 'text' %}
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Your Answer</h2>
+                    <textarea id="answerTextarea" class="w-full border border-gray-300 rounded-lg p-4 min-h-40 focus:ring-primary-500 focus:border-primary-500" placeholder="Type your answer here..."></textarea>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Controls & Info -->
+            <div class="space-y-6">
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Interview Info</h2>
+                    <div class="space-y-3">
+                        <div>
+                            <p class="text-sm text-gray-500">Mode</p>
+                            <p class="font-medium">{{ interview.get_mode_display }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Industry</p>
+                            <p class="font-medium">{{ interview.get_industry_display }}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Questions</p>
+                            <p class="font-medium"><span id="currentQuestionNumber">1</span>/{{ interview.questions|length|default:"0" }} completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Controls</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button id="startBtn" class="bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition-colors">
+                            Start
+                        </button>
+                        <button id="nextBtn" class="bg-primary-600 hover:bg-primary-700 text-white py-2 px-4 rounded-lg transition-colors" disabled>
+                            Next
+                        </button>
+                        <button id="pauseBtn" class="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded-lg transition-colors" disabled>
+                            Pause
+                        </button>
+                        <button id="endBtn" class="bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition-colors">
+                            End
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Tips</h2>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1 text-primary-500">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <p class="ml-3 text-sm text-gray-700">Take a deep breath before answering</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1 text-primary-500">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <p class="ml-3 text-sm text-gray-700">Structure your answer (STAR method)</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 mt-1 text-primary-500">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <p class="ml-3 text-sm text-gray-700">Maintain eye contact with the camera</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@latest"></script>
+
+<script>
+    // Interview state
+    const interviewId = "{{ interview.id }}";
+    let questions = JSON.parse('{{ interview.questions|escapejs }}' || '[]');
+    let currentQuestionIndex = 0;
+    let evaluationResults = [];
+    let speechRecognizer = null;
+    let bodyLanguageMetrics = {
+        eyeContact: 0,
+        posture: 0,
+        framesAnalyzed: 0
+    };
+    let timerInterval;
+    let seconds = 0;
+    let isInterviewRunning = false;
+
+    // DOM elements
+    const timerElement = document.getElementById('timer');
+    const currentQuestionElement = document.getElementById('currentQuestion');
+    const currentQuestionNumberElement = document.getElementById('currentQuestionNumber');
+    const answerTextarea = document.getElementById('answerTextarea');
+    const bodyLanguageFeedback = document.getElementById('bodyLanguageFeedback');
+    const bodyLanguageText = document.getElementById('bodyLanguageText');
+    const resumeUploadForm = document.getElementById('resumeUploadForm');
+    const resumeFileInput = document.getElementById('resumeFile');
+    const resumeStatus = document.getElementById('resumeStatus');
+    const answerFeedback = document.getElementById('answerFeedback');
+    const startBtn = document.getElementById('startBtn');
+
+    // Check permissions on load
+    document.addEventListener('DOMContentLoaded', async function() {
+        if (questions.length > 0) {
+            currentQuestionElement.textContent = questions[0];
+            speakQuestion(questions[0]);
+        } else {
+            startBtn.disabled = true;
+        }
+
+        {% if interview.mode == 'video' or interview.mode == 'audio' %}
+        // Check camera and microphone permissions
+        try {
+            const cameraPermission = await navigator.permissions.query({name: 'camera'});
+            const micPermission = await navigator.permissions.query({name: 'microphone'});
+            if (cameraPermission.state !== 'granted' || micPermission.state !== 'granted') {
+                answerFeedback.textContent = 'Please grant camera and microphone permissions to start the interview.';
+                answerFeedback.classList.remove('hidden');
+                const permissionBtn = document.createElement('button');
+                permissionBtn.textContent = 'Request Permissions';
+                permissionBtn.className = 'bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg mt-2';
+                permissionBtn.onclick = () => setupMediaRecognition();
+                answerFeedback.appendChild(permissionBtn);
+            } else {
+                setupMediaRecognition();
+            }
+        } catch (error) {
+            console.error('Error checking permissions:', error);
+            answerFeedback.textContent = 'Error checking camera/microphone permissions. Please ensure permissions are granted.';
+            answerFeedback.classList.remove('hidden');
+        }
+        {% endif %}
+    });
+
+    // Text-to-speech function
+    function speakQuestion(question) {
+        if ('speechSynthesis' in window) {
+            const utterance = new SpeechSynthesisUtterance(`Please answer: ${question}`);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            utterance.volume = 1.0;
+            speechSynthesis.speak(utterance);
+        } else {
+            console.warn('Text-to-speech not supported in this browser.');
+        }
+    }
+
+    // Resume upload handler
+    resumeUploadForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        if (!resumeFileInput.files[0]) {
+            resumeStatus.textContent = 'Please select a resume file.';
+            resumeStatus.classList.add('text-red-600');
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('file', resumeFileInput.files[0]);
+        formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+        try {
+            resumeStatus.textContent = 'Uploading resume...';
+            resumeStatus.classList.remove('text-red-600', 'text-green-600');
+            const response = await fetch('{% url 'candidate:upload_resume' %}', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            if (data.status === 'success') {
+                resumeStatus.textContent = 'Resume uploaded successfully! Generating questions...';
+                resumeStatus.classList.add('text-green-600');
+                // Fetch new questions
+                const questionsResponse = await fetch(`/candidate/generate-questions/${interviewId}/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    }
+                });
+                const questionsData = await questionsResponse.json();
+                if (questionsData.questions) {
+                    questions = questionsData.questions;
+                    currentQuestionIndex = 0;
+                    currentQuestionElement.textContent = questions[0];
+                    currentQuestionNumberElement.textContent = '1';
+                    startBtn.disabled = false;
+                    resumeStatus.textContent = 'Questions generated. Starting interview...';
+                    speakQuestion(questions[0]);
+                    setTimeout(() => {
+                        startBtn.click();
+                    }, 1000);
+                } else {
+                    resumeStatus.textContent = 'Failed to generate questions: ' + (questionsData.error || 'Unknown error');
+                    resumeStatus.classList.add('text-red-600');
+                }
+            } else {
+                resumeStatus.textContent = data.error || 'Failed to upload resume.';
+                resumeStatus.classList.add('text-red-600');
+            }
+        } catch (error) {
+            console.error('Error during resume upload:', error);
+            resumeStatus.textContent = 'Error uploading resume: ' + error.message;
+            resumeStatus.classList.add('text-red-600');
+        }
+    });
+
+    // Timer functionality
+    function updateTimer() {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        timerElement.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        seconds++;
+    }
+
+    // Media setup for video/audio mode
+    async function setupMediaRecognition() {
+    try {
+        const video = document.getElementById('userVideo');
+        
+        // Check if browser supports media devices
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error('Media devices not supported');
+        }
+        
+        // Get media stream
+        const stream = await navigator.mediaDevices.getUserMedia({ 
+            video: {% if interview.mode == 'video' %}true{% else %}false{% endif %}, 
+            audio: true 
+        });
+        
+        // Attach stream to video element
+        video.srcObject = stream;
+        video.onloadedmetadata = () => {
+            video.play().catch(e => console.error('Video play error:', e));
+        };
+        
+        // Show video container
+        document.querySelector('.video-container').classList.remove('hidden');
+        
+    } catch (error) {
+        console.error('Media setup error:', error);
+        document.getElementById('answerFeedback').textContent = 
+            'Could not access camera/microphone. Please ensure you have granted permissions.';
+        document.getElementById('answerFeedback').classList.remove('hidden');
+        
+        // Fallback to text mode if video/audio fails
+        if ({% if interview.mode == 'video' or interview.mode == 'audio' %}true{% else %}false{% endif %}) {
+            document.getElementById('answerTextarea').classList.remove('hidden');
+        }
+    }
+}
+    // Body language analysis (for video mode)
+    async function initBodyLanguageAnalysis() {
+        try {
+            await tf.ready();
+            const model = poseDetection.SupportedModels.MoveNet;
+            const detector = await poseDetection.createDetector(model, {
+                modelType: poseDetection.movenet.modelType.SINGLEPOSE_THUNDER
+            });
+            
+            const video = document.getElementById('userVideo');
+            
+            async function detectPose() {
+                if (!isInterviewRunning) return;
+                const poses = await detector.estimatePoses(video);
+                if (poses.length > 0) {
+                    analyzePose(poses[0]);
+                }
+                requestAnimationFrame(detectPose);
+            }
+            
+            video.onplaying = detectPose;
+        } catch (error) {
+            console.error('Error initializing body language analysis:', error);
+            bodyLanguageText.textContent = 'Body language analysis unavailable';
+        }
+    }
+
+    function analyzePose(pose) {
+        const keypoints = pose.keypoints;
+        const nose = keypoints.find(k => k.name === 'nose');
+        const leftEye = keypoints.find(k => k.name === 'left_eye');
+        const rightEye = keypoints.find(k => k.name === 'right_eye');
+        
+        if (nose && leftEye && rightEye) {
+            const eyeContact = nose.score > 0.7 && Math.abs(leftEye.x - rightEye.x) < 50;
+            const postureGood = nose.score > 0.7 && Math.abs(nose.y - (leftEye.y + rightEye.y)/2) < 20;
+            
+            bodyLanguageMetrics.eyeContact += eyeContact ? 1 : 0;
+            bodyLanguageMetrics.posture += postureGood ? 1 : 0;
+            bodyLanguageMetrics.framesAnalyzed++;
+            
+            const eyeContactPercent = Math.round((bodyLanguageMetrics.eyeContact / bodyLanguageMetrics.framesAnalyzed) * 100);
+            const posturePercent = Math.round((bodyLanguageMetrics.posture / bodyLanguageMetrics.framesAnalyzed) * 100);
+            
+            bodyLanguageText.textContent = `Eye Contact: ${eyeContactPercent}%, Posture: ${posturePercent}%`;
+        }
+    }
+
+    // Evaluate answer and proceed to next question
+    async function evaluateAnswer(answer) {
+        if (!isInterviewRunning) return;
+        const question = questions[currentQuestionIndex];
+        
+        try {
+            answerFeedback.textContent = 'Evaluating your answer...';
+            answerFeedback.classList.remove('hidden');
+            const response = await fetch(`/candidate/interview/${interviewId}/evaluate/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({
+                    question: question,
+                    answer: answer,
+                    body_language: bodyLanguageMetrics
+                })
+            });
+            
+            const data = await response.json();
+            if (data.error) {
+                answerFeedback.textContent = `Error: ${data.error}`;
+                answerFeedback.classList.remove('hidden');
+                if (speechRecognizer && {% if interview.mode == 'video' or interview.mode == 'audio' %}true{% endif %}) {
+                    setTimeout(() => {
+                        if (isInterviewRunning) {
+                            speechRecognizer.start();
+                            {% if interview.mode == 'video' %}
+                            answerFeedback.textContent = `Please answer: ${questions[currentQuestionIndex]}`;
+                            answerFeedback.classList.remove('hidden');
+                            speakQuestion(questions[currentQuestionIndex]);
+                            {% endif %}
+                        }
+                    }, 3000);
+                }
+                return;
+            }
+            
+            evaluationResults.push({
+                question: question,
+                answer: answer,
+                ...data
+            });
+            
+            answerFeedback.innerHTML = `
+                <p><strong>Feedback:</strong> ${data.feedback} (Score: ${data.score}/100)</p>
+                ${data.suggested_improvements && data.suggested_improvements.length ? `
+                    <p><strong>Suggestions for Improvement:</strong></p>
+                    <ul>
+                        ${data.suggested_improvements.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                ` : ''}
+            `;
+            answerFeedback.classList.remove('hidden');
+            
+            if (answerTextarea) answerTextarea.value = '';
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                currentQuestionElement.textContent = questions[currentQuestionIndex];
+                currentQuestionNumberElement.textContent = currentQuestionIndex + 1;
+                
+                bodyLanguageMetrics = {
+                    eyeContact: 0,
+                    posture: 0,
+                    framesAnalyzed: 0
+                };
+                
+                {% if interview.mode == 'video' %}
+                setTimeout(() => {
+                    if (isInterviewRunning) {
+                        answerFeedback.textContent = `Please answer: ${questions[currentQuestionIndex]}`;
+                        answerFeedback.classList.remove('hidden');
+                        speakQuestion(questions[currentQuestionIndex]);
+                        if (speechRecognizer) {
+                            setTimeout(() => {
+                                if (isInterviewRunning) speechRecognizer.start();
+                            }, 3000);
+                        }
+                    }
+                }, 2000);
+                {% elif interview.mode == 'audio' %}
+                if (speechRecognizer) {
+                    setTimeout(() => {
+                        if (isInterviewRunning) speechRecognizer.start();
+                    }, 3000);
+                }
+                {% endif %}
+            } else {
+                endInterview();
+            }
+        } catch (error) {
+            console.error('Error evaluating answer:', error);
+            answerFeedback.textContent = 'Error evaluating answer. Please try again.';
+            answerFeedback.classList.remove('hidden');
+            if (speechRecognizer && {% if interview.mode == 'video' or interview.mode == 'audio' %}true{% endif %}) {
+                setTimeout(() => {
+                    if (isInterviewRunning) {
+                        speechRecognizer.start();
+                        {% if interview.mode == 'video' %}
+                        answerFeedback.textContent = `Please answer: ${questions[currentQuestionIndex]}`;
+                        answerFeedback.classList.remove('hidden');
+                        speakQuestion(questions[currentQuestionIndex]);
+                        {% endif %}
+                    }
+                }, 3000);
+            }
+        }
+    }
+
+    // End interview and save results
+    async function endInterview() {
+        isInterviewRunning = false;
+        if (speechRecognizer) speechRecognizer.stop();
+        clearInterval(timerInterval);
+        
+        try {
+            const confidenceScore = bodyLanguageMetrics.framesAnalyzed > 0 ?
+                Math.round(((
+                    (bodyLanguageMetrics.eyeContact / bodyLanguageMetrics.framesAnalyzed) * 0.6 +
+                    (bodyLanguageMetrics.posture / bodyLanguageMetrics.framesAnalyzed) * 0.4
+                ) * 100)) : 75;
+            
+            const response = await fetch(`/candidate/interview/${interviewId}/save-results/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({
+                    results: evaluationResults,
+                    confidence_score: confidenceScore,
+                    body_language_score: confidenceScore
+                })
+            });
+            
+            const data = await response.json();
+            if (data.status === 'success') {
+                window.location.href = `/candidate/results/${data.result_id}/`;
+            } else {
+                answerFeedback.textContent = 'Error saving results: ' + (data.error || 'Unknown error');
+                answerFeedback.classList.remove('hidden');
+            }
+        } catch (error) {
+            console.error('Error saving results:', error);
+            answerFeedback.textContent = 'Error saving results: ' + error.message;
+            answerFeedback.classList.remove('hidden');
+        }
+    }
+
+    // Button event listeners
+    startBtn.addEventListener('click', function() {
+        if (questions.length === 0) {
+            answerFeedback.textContent = 'Please upload a resume to start the interview.';
+            answerFeedback.classList.remove('hidden');
+            return;
+        }
+        isInterviewRunning = true;
+        this.disabled = true;
+        document.getElementById('nextBtn').disabled = false;
+        document.getElementById('pauseBtn').disabled = false;
+        
+        timerInterval = setInterval(updateTimer, 1000);
+        
+        {% if interview.mode == 'video' or interview.mode == 'audio' %}
+        if (speechRecognizer) {
+            speechRecognizer.start();
+            {% if interview.mode == 'video' %}
+            answerFeedback.textContent = `Please answer: ${questions[currentQuestionIndex]}`;
+            answerFeedback.classList.remove('hidden');
+            speakQuestion(questions[currentQuestionIndex]);
+            {% endif %}
+        } else {
+            answerFeedback.textContent = 'Speech recognition unavailable. Please use Chrome/Edge or type your answers.';
+            answerFeedback.classList.remove('hidden');
+        }
+        {% endif %}
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', function() {
+        const answer = answerTextarea ? answerTextarea.value : '';
+        if (answer.trim()) {
+            evaluateAnswer(answer);
+        } else {
+            answerFeedback.textContent = 'Please provide an answer before proceeding.';
+            answerFeedback.classList.remove('hidden');
+        }
+    });
+
+    document.getElementById('pauseBtn').addEventListener('click', function() {
+        isInterviewRunning = false;
+        clearInterval(timerInterval);
+        this.textContent = 'Resume';
+        this.classList.remove('bg-yellow-500', 'hover:bg-yellow-600');
+        this.classList.add('bg-green-600', 'hover:bg-green-700');
+        
+        {% if interview.mode == 'video' or interview.mode == 'audio' %}
+        if (speechRecognizer) {
+            speechRecognizer.stop();
+        }
+        {% endif %}
+        
+        const resumeFunction = () => {
+            isInterviewRunning = true;
+            timerInterval = setInterval(updateTimer, 1000);
+            this.textContent = 'Pause';
+            this.classList.add('bg-yellow-500', 'hover:bg-yellow-600');
+            this.classList.remove('bg-green-600', 'hover:bg-green-700');
+            
+            {% if interview.mode == 'video' or interview.mode == 'audio' %}
+            if (speechRecognizer) {
+                speechRecognizer.start();
+                {% if interview.mode == 'video' %}
+                answerFeedback.textContent = `Please answer: ${questions[currentQuestionIndex]}`;
+                answerFeedback.classList.remove('hidden');
+                speakQuestion(questions[currentQuestionIndex]);
+                {% endif %}
+            }
+            {% endif %}
+            
+            this.removeEventListener('click', resumeFunction);
+        };
+        
+        this.addEventListener('click', resumeFunction, {once: true});
+    });
+
+    document.getElementById('endBtn').addEventListener('click', function() {
+        if (confirm("Are you sure you want to end the interview?")) {
+            endInterview();
+        }
+    });
+</script>
+{% endblock %}

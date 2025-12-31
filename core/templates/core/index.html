@@ -1,0 +1,562 @@
+{% extends "core/base.html" %}
+
+{% block extra_head %}
+<style>
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+    
+    .hero-gradient {
+        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+    }
+    
+    .feature-card {
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        background: linear-gradient(to bottom right, white, #f8fafc);
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 131, 255, 0.15) !important;
+    }
+    
+    .testimonial-card {
+        transition: all 0.3s ease;
+        background: linear-gradient(to bottom right, white, #f8fafc);
+    }
+    
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 131, 255, 0.1) !important;
+    }
+    
+    .glow-btn {
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 131, 255, 0.3);
+    }
+    
+    .glow-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 131, 255, 0.4) !important;
+    }
+    
+    .nav-link {
+        position: relative;
+    }
+    
+    .nav-link:after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: #0083ff;
+        transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover:after {
+        width: 100%;
+    }
+    
+    .floating {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .icon-box {
+        transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover .icon-box {
+        transform: scale(1.1);
+        background-color: #0066cc;
+    }
+    
+    .gradient-text {
+        background: linear-gradient(90deg, #0083ff 0%, #8017ff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .blob {
+        position: absolute;
+        opacity: 0.1;
+        z-index: 0;
+    }
+    
+    .blob-1 {
+        width: 400px;
+        height: 400px;
+        background: linear-gradient(135deg, #0083ff 0%, #8017ff 100%);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        top: -100px;
+        right: -100px;
+    }
+    
+    .blob-2 {
+        width: 300px;
+        height: 300px;
+        background: linear-gradient(135deg, #8017ff 0%, #ff6b6b 100%);
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        bottom: -50px;
+        left: -50px;
+    }
+    
+    .content-wrapper {
+        position: relative;
+        z-index: 1;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-gradient overflow-hidden relative">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 content-wrapper">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+                    <span class="block">Master Your Next</span>
+                    <span class="gradient-text">Job Interview</span>
+                </h1>
+                <p class="text-xl text-gray-600">
+                    AI-powered interview coaching that adapts to your needs. Get personalized feedback and practice with real-world scenarios.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#" class="glow-btn px-8 py-4 rounded-xl bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold text-lg hover:from-primary-700 hover:to-primary-600 transition-all duration-300 text-center">
+                        Start Free Trial
+                    </a>
+                    <a href="#" class="px-8 py-4 rounded-xl bg-white border-2 border-primary-100 text-primary-600 font-semibold text-lg hover:bg-primary-50 transition-all duration-300 text-center">
+                        <span class="flex items-center justify-center">
+                            <i class="fas fa-play-circle mr-2"></i> See Demo
+                        </span>
+                    </a>
+                </div>
+                <div class="flex items-center pt-4">
+                    <div class="flex -space-x-2">
+                        <img class="w-10 h-10 rounded-full border-2 border-white" src="https://randomuser.me/api/portraits/women/12.jpg" alt="User">
+                        <img class="w-10 h-10 rounded-full border-2 border-white" src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                        <img class="w-10 h-10 rounded-full border-2 border-white" src="https://randomuser.me/api/portraits/women/45.jpg" alt="User">
+                    </div>
+                    <div class="ml-4">
+                        <p class="text-sm font-medium text-gray-600">Trusted by <span class="text-primary-600 font-bold">5,000+</span> professionals</p>
+                        <div class="flex items-center">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-gray-600">4.9/5 (1,200+ reviews)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative floating">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                    <img class="w-full h-auto" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-1.2.1&auto=format&fit=crop&w=2850&q=80" alt="Person in interview">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                        <div class="bg-white rounded-lg p-4 shadow-lg max-w-xs">
+                            <div class="flex items-center">
+                                <div class="bg-primary-100 rounded-full p-2">
+                                    <i class="fas fa-check-circle text-primary-600"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm font-semibold text-gray-900">Great answer!</p>
+                                    <p class="text-xs text-gray-500">Your structure was perfect</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg z-10 hidden md:block">
+                    <div class="flex items-center">
+                        <div class="bg-primary-100 rounded-full p-3">
+                            <i class="fas fa-robot text-primary-600 text-xl"></i>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm font-semibold text-gray-900">AI Feedback</p>
+                            <p class="text-xs text-gray-500">Instant analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Logo Cloud -->
+<div class="bg-white py-12 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-center text-sm font-semibold uppercase text-gray-500 tracking-wider mb-8">
+            Trusted by candidates at top companies
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+            <div class="flex justify-center items-center h-12">
+                <img class="h-8 opacity-70 hover:opacity-100 transition-all" src="https://logo.clearbit.com/google.com" alt="Google">
+            </div>
+            <div class="flex justify-center items-center h-12">
+                <img class="h-8 opacity-70 hover:opacity-100 transition-all" src="https://logo.clearbit.com/microsoft.com" alt="Microsoft">
+            </div>
+            <div class="flex justify-center items-center h-12">
+                <img class="h-8 opacity-70 hover:opacity-100 transition-all" src="https://logo.clearbit.com/amazon.com" alt="Amazon">
+            </div>
+            <div class="flex justify-center items-center h-12">
+                <img class="h-8 opacity-70 hover:opacity-100 transition-all" src="https://logo.clearbit.com/apple.com" alt="Apple">
+            </div>
+            <div class="flex justify-center items-center h-12">
+                <img class="h-8 opacity-70 hover:opacity-100 transition-all" src="https://logo.clearbit.com/facebook.com" alt="Facebook">
+            </div>
+            <div class="flex justify-center items-center h-12">
+                <img class="h-8 opacity-70 hover:opacity-100 transition-all" src="https://logo.clearbit.com/netflix.com" alt="Netflix">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <span class="inline-block px-4 py-1 text-sm font-semibold text-primary-600 bg-primary-100 rounded-full mb-4">FEATURES</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">The complete interview preparation platform</h2>
+            <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                Everything you need to ace your interviews, all in one place
+            </p>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="feature-card p-8 rounded-xl border border-gray-100">
+                <div class="icon-box w-14 h-14 bg-primary-600 rounded-xl flex items-center justify-center text-white mb-6">
+                    <i class="fas fa-brain text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">AI-Powered Analysis</h3>
+                <p class="mt-3 text-gray-600">
+                    Our advanced AI evaluates your responses for content, clarity, and confidence, providing detailed feedback.
+                </p>
+                <div class="mt-6">
+                    <a href="#" class="text-primary-600 font-medium inline-flex items-center group">
+                        Learn more 
+                        <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card p-8 rounded-xl border border-gray-100">
+                <div class="icon-box w-14 h-14 bg-primary-600 rounded-xl flex items-center justify-center text-white mb-6">
+                    <i class="fas fa-industry text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Industry-Specific Prep</h3>
+                <p class="mt-3 text-gray-600">
+                    Access thousands of questions tailored to your specific industry and role.
+                </p>
+                <div class="mt-6">
+                    <a href="#" class="text-primary-600 font-medium inline-flex items-center group">
+                        Explore questions 
+                        <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card p-8 rounded-xl border border-gray-100">
+                <div class="icon-box w-14 h-14 bg-primary-600 rounded-xl flex items-center justify-center text-white mb-6">
+                    <i class="fas fa-chart-line text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Progress Tracking</h3>
+                <p class="mt-3 text-gray-600">
+                    Visual dashboards show your improvement over time across all key interview metrics.
+                </p>
+                <div class="mt-6">
+                    <a href="#" class="text-primary-600 font-medium inline-flex items-center group">
+                        See dashboard 
+                        <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-card p-8 rounded-xl border border-gray-100">
+                <div class="icon-box w-14 h-14 bg-primary-600 rounded-xl flex items-center justify-center text-white mb-6">
+                    <i class="fas fa-video text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Video Practice</h3>
+                <p class="mt-3 text-gray-600">
+                    Record yourself answering questions and review your body language and delivery.
+                </p>
+                <div class="mt-6">
+                    <a href="#" class="text-primary-600 font-medium inline-flex items-center group">
+                        Try it now 
+                        <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="feature-card p-8 rounded-xl border border-gray-100">
+                <div class="icon-box w-14 h-14 bg-primary-600 rounded-xl flex items-center justify-center text-white mb-6">
+                    <i class="fas fa-comments text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Behavioral Coaching</h3>
+                <p class="mt-3 text-gray-600">
+                    Master the STAR method and other behavioral interview techniques with guided practice.
+                </p>
+                <div class="mt-6">
+                    <a href="#" class="text-primary-600 font-medium inline-flex items-center group">
+                        Learn techniques 
+                        <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="feature-card p-8 rounded-xl border border-gray-100">
+                <div class="icon-box w-14 h-14 bg-primary-600 rounded-xl flex items-center justify-center text-white mb-6">
+                    <i class="fas fa-trophy text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900">Success Stories</h3>
+                <p class="mt-3 text-gray-600">
+                    Get inspired by real success stories and learn what worked for others in your field.
+                </p>
+                <div class="mt-6">
+                    <a href="#" class="text-primary-600 font-medium inline-flex items-center group">
+                        Read stories 
+                        <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <span class="inline-block px-4 py-1 text-sm font-semibold text-primary-600 bg-primary-100 rounded-full mb-4">HOW IT WORKS</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">Get interview-ready in 3 simple steps</h2>
+        </div>
+
+        <div class="mt-16 relative">
+            <!-- Timeline bar -->
+            <div class="hidden lg:block absolute left-1/2 h-full w-1 bg-gradient-to-b from-primary-500 to-secondary-500 transform -translate-x-1/2"></div>
+            
+            <!-- Step 1 -->
+            <div class="relative grid lg:grid-cols-2 gap-8 items-center mb-16">
+                <div class="lg:pr-12">
+                    <div class="flex items-center lg:hidden mb-4">
+                        <div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary-600 flex items-center justify-center text-white font-bold">1</div>
+                        <h3 class="ml-4 text-xl font-bold text-gray-900">Choose Your Path</h3>
+                    </div>
+                    <h3 class="hidden lg:block text-xl font-bold text-gray-900">Choose Your Path</h3>
+                    <p class="mt-4 text-gray-600">
+                        Select your industry, role, and experience level to get a customized preparation plan. We'll recommend the most relevant questions and evaluation criteria.
+                    </p>
+                    <ul class="mt-4 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">100+ industry categories</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">Junior to executive levels</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">Technical & behavioral focus</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="lg:pl-12 order-first lg:order-last">
+                    <div class="rounded-xl overflow-hidden shadow-lg border border-gray-100">
+                        <img class="w-full h-auto" src="https://iticollege.edu/wp-content/uploads/2023/03/IT-Career.jpg" alt="Selection interface">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative grid lg:grid-cols-2 gap-8 items-center mb-16">
+                <div class="lg:pr-12 order-first">
+                    <div class="rounded-xl overflow-hidden shadow-lg border border-gray-100">
+                        <img class="w-full h-auto" src="https://th.bing.com/th/id/OIP.oGxtKfbhJ44qkLiDvWztlAHaE8?w=268&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Practice interface">
+                    </div>
+                </div>
+                <div class="lg:pl-12">
+                    <div class="flex items-center lg:hidden mb-4">
+                        <div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary-600 flex items-center justify-center text-white font-bold">2</div>
+                        <h3 class="ml-4 text-xl font-bold text-gray-900">Practice & Record</h3>
+                    </div>
+                    <h3 class="hidden lg:block text-xl font-bold text-gray-900">Practice & Record</h3>
+                    <p class="mt-4 text-gray-600">
+                        Answer questions via video, audio, or text. Our system records your responses and analyzes them in real-time.
+                    </p>
+                    <ul class="mt-4 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">Video recording with playback</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">Audio-only mode available</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">Timed responses</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative grid lg:grid-cols-2 gap-8 items-center">
+                <div class="lg:pr-12">
+                    <div class="flex items-center lg:hidden mb-4">
+                        <div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary-600 flex items-center justify-center text-white font-bold">3</div>
+                        <h3 class="ml-4 text-xl font-bold text-gray-900">Get AI Feedback</h3>
+                    </div>
+                    <h3 class="hidden lg:block text-xl font-bold text-gray-900">Get AI Feedback</h3>
+                    <p class="mt-4 text-gray-600">
+                        Receive instant, detailed feedback on your responses. Our AI evaluates content, clarity, confidence, and more.
+                    </p>
+                    <ul class="mt-4 space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">Content analysis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">Delivery metrics</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-primary-600 mt-1 mr-2"></i>
+                            <span class="text-gray-600">Personalized tips</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="lg:pl-12 order-first lg:order-last">
+                    <div class="rounded-xl overflow-hidden shadow-lg border border-gray-100">
+                        <img class="w-full h-auto" src="https://assets-global.website-files.com/60740020d222cb8d835a05fc/651fa3597a33015914dabce4_featured%20(1).png" alt="Feedback interface">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <span class="inline-block px-4 py-1 text-sm font-semibold text-primary-600 bg-primary-100 rounded-full mb-4">SUCCESS STORIES</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">What our users say</h2>
+            <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                Don't just take our word for it - hear from professionals who landed their dream jobs
+            </p>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card p-8 rounded-xl border border-gray-100 shadow-sm">
+                <div class="flex items-center">
+                    <img class="w-12 h-12 rounded-full" src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah K.">
+                    <div class="ml-4">
+                        <h4 class="font-bold text-gray-900">Sarah K.</h4>
+                        <p class="text-sm text-gray-500">Product Manager at Google</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote class="mt-4">
+                        <p class="text-gray-600">
+                            "InterviewIQ completely transformed my interview skills. The AI feedback helped me identify weak points I didn't even know I had. I went from struggling with behavioral questions to acing my final round at Google!"
+                        </p>
+                    </blockquote>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card p-8 rounded-xl border border-gray-100 shadow-sm">
+                <div class="flex items-center">
+                    <img class="w-12 h-12 rounded-full" src="https://randomuser.me/api/portraits/men/54.jpg" alt="Michael T.">
+                    <div class="ml-4">
+                        <h4 class="font-bold text-gray-900">Michael T.</h4>
+                        <p class="text-sm text-gray-500">Software Engineer at Apple</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote class="mt-4">
+                        <p class="text-gray-600">
+                            "The technical interview prep was spot-on. The questions were exactly at the level I encountered at Apple, and the feedback on my problem-solving approach was invaluable."
+                        </p>
+                    </blockquote>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card p-8 rounded-xl border border-gray-100 shadow-sm">
+                <div class="flex items-center">
+                    <img class="w-12 h-12 rounded-full" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya M.">
+                    <div class="ml-4">
+                        <h4 class="font-bold text-gray-900">Priya M.</h4>
+                        <p class="text-sm text-gray-500">Data Scientist at Amazon</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote class="mt-4">
+                        <p class="text-gray-600">
+                            "As a career switcher, I was nervous about interviews. InterviewIQ gave me the confidence and skills to compete with candidates who had more direct experience. The STAR method training was particularly helpful."
+                        </p>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="bg-gradient-to-r from-primary-600 to-secondary-500 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Ready to ace your next interview?</h2>
+        <p class="text-xl text-primary-100 max-w-3xl mx-auto mb-8">
+            Join thousands of professionals who landed their dream jobs with InterviewIQ
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="#" class="glow-btn inline-flex items-center justify-center px-8 py-4 rounded-lg text-lg font-semibold text-white bg-primary-800 hover:bg-primary-900 transition-all">
+                Start Free Trial
+            </a>
+            <a href="#" class="inline-flex items-center justify-center px-8 py-4 rounded-lg text-lg font-semibold text-white border-2 border-white hover:bg-white hover:bg-opacity-10 transition-all">
+                Schedule Demo
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

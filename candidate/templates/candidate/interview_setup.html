@@ -1,0 +1,80 @@
+{% extends "core/base.html" %}
+
+{% block title %}Setup Interview{% endblock %}
+
+{% block footer %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+    <div class="px-6 py-4 bg-gradient-to-r from-primary-500 to-primary-600">
+        <h1 class="text-2xl font-bold text-white">Setup Your Interview</h1>
+        <p class="mt-1 text-primary-100">Configure your practice session</p>
+    </div>
+    
+    <div class="p-6">
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            <!-- Hidden mode field -->
+            <input type="hidden" name="mode" value="{{ form.mode.value }}">
+            
+            <div>
+                <label class="block text-lg font-medium text-gray-800 mb-2">Interview Mode</label>
+                <div class="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                    <p class="font-medium text-gray-800">
+                        {% if form.mode.value == 'video' %}
+                        <i class="fas fa-video text-primary-600 mr-2"></i> Video Interview
+                        {% elif form.mode.value == 'audio' %}
+                        <i class="fas fa-microphone-alt text-secondary-600 mr-2"></i> Audio Interview
+                        {% else %}
+                        <i class="fas fa-keyboard text-gray-600 mr-2"></i> Text Interview
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-lg font-medium text-gray-800 mb-2">Interview Type</label>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {% for value, label in form.interview_type.field.choices %}
+                    <label class="flex items-center space-x-3 p-4 border border-gray-200 rounded-lg hover:border-primary-400 cursor-pointer transition-colors duration-200 {% if form.interview_type.value == value %}border-primary-500 bg-primary-50{% endif %}">
+                        <input type="radio" name="interview_type" value="{{ value }}" class="h-5 w-5 text-primary-600 focus:ring-primary-500 border-gray-300" {% if form.interview_type.value == value %}checked{% endif %}>
+                        <span class="block text-gray-700 font-medium">{{ label }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="{{ form.industry.id_for_label }}" class="block text-lg font-medium text-gray-800 mb-2">Industry</label>
+                    {{ form.industry }}
+                </div>
+                <div>
+                    <label for="{{ form.difficulty.id_for_label }}" class="block text-lg font-medium text-gray-800 mb-2">Difficulty Level</label>
+                    {{ form.difficulty }}
+                </div>
+            </div>
+
+            <div class="flex items-center">
+                {{ form.custom_questions }}
+                <label for="{{ form.custom_questions.id_for_label }}" class="ml-3 block text-lg text-gray-700">
+                    Include custom questions from my resume
+                </label>
+            </div>
+
+            <div>
+                <label for="{{ form.notes.id_for_label }}" class="block text-lg font-medium text-gray-800 mb-2">Additional Notes</label>
+                {{ form.notes }}
+            </div>
+
+            <div class="pt-4 border-t border-gray-200">
+                <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-300">
+                    Start Interview
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

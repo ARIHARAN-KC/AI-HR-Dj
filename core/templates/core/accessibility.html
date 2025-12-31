@@ -1,0 +1,266 @@
+{% extends "core/base.html" %}
+
+{% block extra_head %}
+<style>
+    .accessibility-gradient {
+        background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+    }
+    .feature-card {
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        background: white;
+        border-radius: 12px;
+    }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 131, 255, 0.1);
+    }
+    .feature-divider {
+        border-color: rgba(0, 131, 255, 0.1);
+    }
+    .feedback-form {
+        background: linear-gradient(to bottom right, white, #f8fafc);
+    }
+    .guide-card {
+        transition: all 0.3s ease;
+        background: linear-gradient(to bottom right, white, #f8fafc);
+    }
+    .guide-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 131, 255, 0.1);
+    }
+    .cta-btn {
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 131, 255, 0.3);
+    }
+    .cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 131, 255, 0.4);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="accessibility-gradient">
+    <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
+        <!-- Display messages -->
+        {% if messages %}
+        <div class="mb-8">
+            {% for message in messages %}
+            <div class="rounded-md bg-green-50 p-4">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <svg class="h-5 w-5 text-green-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-green-800">
+                            {{ message }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Hero Section -->
+        <div class="text-center mb-20">
+            <h1 class="text-4xl font-bold text-gray-900 sm:text-5xl animate-fade-in">
+                <span class="block">Inclusive by Design</span>
+                <span class="block text-primary-600">Accessibility at InterviewIQ</span>
+            </h1>
+            <p class="mt-6 text-xl text-gray-600 max-w-3xl mx-auto animate-fade-in">
+                We're committed to making career advancement accessible to everyone, regardless of ability.
+            </p>
+            <div class="mt-10">
+                <a href="#" class="cta-btn inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-medium rounded-lg text-white bg-primary-600 hover:bg-primary-700">
+                    Request Accessibility Assistance
+                    <svg class="ml-2 -mr-1 w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Core Features -->
+        <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+            <div class="animate-slide-up">
+                <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Our Accessibility Commitment</h2>
+                <p class="mt-4 text-lg text-gray-600">
+                    At InterviewIQ, we believe everyone deserves equal access to career opportunities. Our platform is designed with accessibility at its core, following WCAG 2.1 AA standards.
+                </p>
+                <div class="mt-8">
+                    <a href="#" class="inline-flex items-center text-primary-600 font-medium group">
+                        Read our full accessibility statement
+                        <svg class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-12 lg:mt-0 animate-slide-up">
+                <div class="space-y-6">
+                    <!-- Feature 1 -->
+                    <div class="feature-card p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Screen Reader Compatibility</h3>
+                                <p class="mt-1 text-gray-600">
+                                    Fully compatible with JAWS, NVDA, VoiceOver and TalkBack. All elements have proper ARIA labels and roles.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+                                <i class="fas fa-keyboard"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Keyboard Navigation</h3>
+                                <p class="mt-1 text-gray-600">
+                                    Complete keyboard access with logical tab order, visible focus indicators, and keyboard shortcuts.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card p-6 shadow-sm border border-gray-100">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+                                <i class="fas fa-adjust"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Visual Adjustments</h3>
+                                <p class="mt-1 text-gray-600">
+                                    Customize text size, contrast, and color schemes to meet your visual needs.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assistive Technology Guide -->
+        <div class="mt-24">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12">
+                <div class="animate-fade-in">
+                    <h2 class="text-3xl font-bold text-gray-900 sm:text-4xl">Assistive Technology Resources</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Learn how to optimize your InterviewIQ experience with various assistive technologies.
+                    </p>
+                </div>
+                <div class="mt-12 lg:mt-0 space-y-6 animate-fade-in">
+                    <!-- Guide 1 -->
+                    <div class="guide-card p-6 rounded-lg border border-gray-100 shadow-sm">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+                                <i class="fas fa-assistive-listening-systems"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Screen Reader Guide</h3>
+                                <p class="mt-1 text-gray-600">
+                                    Detailed instructions for using InterviewIQ with screen readers, including audio cues and navigation tips.
+                                </p>
+                                <div class="mt-4">
+                                    <a href="#" class="inline-flex items-center text-primary-600 font-medium group">
+                                        Read guide
+                                        <svg class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guide 2 -->
+                    <div class="guide-card p-6 rounded-lg border border-gray-100 shadow-sm">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+                                <i class="fas fa-voice"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-gray-900">Alternative Input Methods</h3>
+                                <p class="mt-1 text-gray-600">
+                                    Learn about voice commands, switch access, and other input options for users with mobility impairments.
+                                </p>
+                                <div class="mt-4">
+                                    <a href="#" class="inline-flex items-center text-primary-600 font-medium group">
+                                        Explore options
+                                        <svg class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Section -->
+        <div class="mt-24 feedback-form rounded-xl p-8 shadow-sm border border-gray-100 animate-fade-in">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">Help Us Improve</h2>
+                    <p class="mt-4 text-lg text-gray-600">
+                        Your feedback helps us make InterviewIQ more accessible. Share your experience or suggestions with our team.
+                    </p>
+                    <div class="mt-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-600">
+                                <i class="fas fa-headset text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-medium text-gray-900">Accessibility Support</h4>
+                                <p class="text-gray-600">support@interviewiq.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 lg:mt-0">
+                    <form method="post" class="space-y-6">
+                        {% csrf_token %}
+                        <div>
+                            <label for="{{ form.name.id_for_label }}" class="block text-sm font-medium text-gray-700">Name (optional)</label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <p class="mt-1 text-sm text-red-600">{{ form.name.errors|join:", " }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.email.id_for_label }}" class="block text-sm font-medium text-gray-700">Email (optional)</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <p class="mt-1 text-sm text-red-600">{{ form.email.errors|join:", " }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.feedback.id_for_label }}" class="block text-sm font-medium text-gray-700">Your feedback</label>
+                            {{ form.feedback }}
+                            {% if form.feedback.errors %}
+                                <p class="mt-1 text-sm text-red-600">{{ form.feedback.errors|join:", " }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <button type="submit" class="cta-btn w-full flex justify-center py-3 px-4 border border-transparent text-lg font-medium rounded-lg text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                                Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

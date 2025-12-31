@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Env
+.env
+.venv/
+venv/
+
+# Django
+db.sqlite3
+media/
+logs/
+staticfiles_build/
+Release-*/
+
+# Certificates
+*.crt
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+.env
+candidate\migrations
+candidate\__pycache__
+core\migrations
+core\migrations\__pycache__
+hr_automation\__pycache__
+core\migrations
+core\__pycache__
+candidate\migrations
+candidate\__pycache__
+core\migrations\__init__.py
+core\migrations\0001_initial.py
+candidate\migrations\__init__.py
+candidate\migrations\0001_initial.py
+candidate\migrations\0002_interview_custom_questions_interview_difficulty_and_more.py
+candidate\migrations\0003_interview_questions_and_more.py
+candidate\migrations\0004_resume_embeddings_alter_resume_file_and_more.py
+candidate\migrations\0005_interview_audio_files.py
+candidate\migrations\0006_remove_resume_embeddings_remove_resume_updated_at_and_more.py

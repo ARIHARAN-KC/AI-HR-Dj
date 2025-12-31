@@ -1,0 +1,228 @@
+{% extends "core/base.html" %}
+
+{% block extra_head %}
+<style>
+    .faq-gradient {
+        background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+    }
+    .faq-card {
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        background: white;
+        border-radius: 12px;
+    }
+    .faq-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 131, 255, 0.1);
+    }
+    .faq-question {
+        transition: color 0.2s ease;
+    }
+    .faq-card.active .faq-question {
+        color: #0066cc;
+        font-weight: 600;
+    }
+    .faq-icon {
+        transition: transform 0.3s ease, color 0.2s ease;
+    }
+    .faq-card.active .faq-icon {
+        color: #0066cc;
+        transform: rotate(180deg);
+    }
+    .faq-answer {
+        transition: all 0.3s ease;
+        max-height: 0;
+        overflow: hidden;
+    }
+    .faq-card.active .faq-answer {
+        max-height: 500px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="faq-gradient">
+    <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
+        <div class="max-w-3xl lg:mx-auto lg:text-center">
+            <h2 class="text-4xl font-bold text-gray-900 sm:text-5xl animate-fade-in">
+                Frequently asked questions
+            </h2>
+            <p class="mt-4 text-xl text-gray-600 animate-fade-in">
+                Everything you need to know about InterviewIQ. Can't find what you're looking for?
+                <a href="#" class="font-medium text-primary-600 hover:text-primary-500 transition-colors">
+                    Contact our support team
+                </a>
+            </p>
+        </div>
+        
+        <div class="mt-20 space-y-6 max-w-4xl mx-auto">
+            <!-- Question 1 -->
+            <div class="faq-card p-6 shadow-sm border border-gray-100">
+                <button type="button" class="flex items-center justify-between w-full text-left group" aria-expanded="false">
+                    <span class="faq-question text-lg font-semibold text-gray-900 group-hover:text-primary-600">
+                        What is InterviewIQ and how does it work?
+                    </span>
+                    <span class="ml-6 flex-shrink-0">
+                        <svg class="faq-icon h-6 w-6 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="faq-answer mt-4">
+                    <div class="prose prose-primary text-gray-500">
+                        <p>
+                            InterviewIQ is an AI-powered platform that helps you practice for job interviews. You can choose from various interview modes (video, audio, or text), answer industry-specific questions, and receive detailed feedback on your responses. Our AI analyzes your answers for content, clarity, and delivery, providing actionable insights to improve your interview skills.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="faq-card p-6 shadow-sm border border-gray-100">
+                <button type="button" class="flex items-center justify-between w-full text-left group" aria-expanded="false">
+                    <span class="faq-question text-lg font-semibold text-gray-900 group-hover:text-primary-600">
+                        How is the feedback generated?
+                    </span>
+                    <span class="ml-6 flex-shrink-0">
+                        <svg class="faq-icon h-6 w-6 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="faq-answer mt-4">
+                    <div class="prose prose-primary text-gray-500">
+                        <p>
+                            Our feedback is generated using advanced natural language processing and machine learning algorithms. The system evaluates your responses based on several factors including relevance to the question, structure of your answer, use of examples, clarity of communication, and (for video/audio) your tone and pace. The feedback is designed to mimic what a human interviewer would notice and comment on.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="faq-card p-6 shadow-sm border border-gray-100">
+                <button type="button" class="flex items-center justify-between w-full text-left group" aria-expanded="false">
+                    <span class="faq-question text-lg font-semibold text-gray-900 group-hover:text-primary-600">
+                        Is my interview data private and secure?
+                    </span>
+                    <span class="ml-6 flex-shrink-0">
+                        <svg class="faq-icon h-6 w-6 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="faq-answer mt-4">
+                    <div class="prose prose-primary text-gray-500">
+                        <p>
+                            Yes, we take your privacy very seriously. All your interview data is encrypted both in transit and at rest. We don't share your data with third parties without your explicit consent. You can delete your recordings and responses at any time from your dashboard. For more details, please review our <a href="#" class="font-medium text-primary-600 hover:text-primary-500">Privacy Policy</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="faq-card p-6 shadow-sm border border-gray-100">
+                <button type="button" class="flex items-center justify-between w-full text-left group" aria-expanded="false">
+                    <span class="faq-question text-lg font-semibold text-gray-900 group-hover:text-primary-600">
+                        What interview types and industries do you support?
+                    </span>
+                    <span class="ml-6 flex-shrink-0">
+                        <svg class="faq-icon h-6 w-6 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="faq-answer mt-4">
+                    <div class="prose prose-primary text-gray-500">
+                        <p>
+                            We support a wide range of interview types including behavioral, technical, case study, and system design interviews. Our platform covers industries such as software engineering, data science, product management, consulting, finance, marketing, and more. We're constantly adding new question sets and industries based on user demand.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="faq-card p-6 shadow-sm border border-gray-100">
+                <button type="button" class="flex items-center justify-between w-full text-left group" aria-expanded="false">
+                    <span class="faq-question text-lg font-semibold text-gray-900 group-hover:text-primary-600">
+                        Can I practice with my own questions?
+                    </span>
+                    <span class="ml-6 flex-shrink-0">
+                        <svg class="faq-icon h-6 w-6 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="faq-answer mt-4">
+                    <div class="prose prose-primary text-gray-500">
+                        <p>
+                            Absolutely! Our custom interview mode allows you to enter your own questions or paste a job description, and our system will generate relevant questions based on the content. You can also share these custom interview sets with friends or colleagues who might be interviewing for similar roles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="faq-card p-6 shadow-sm border border-gray-100">
+                <button type="button" class="flex items-center justify-between w-full text-left group" aria-expanded="false">
+                    <span class="faq-question text-lg font-semibold text-gray-900 group-hover:text-primary-600">
+                        How does the pricing work?
+                    </span>
+                    <span class="ml-6 flex-shrink-0">
+                        <svg class="faq-icon h-6 w-6 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </span>
+                </button>
+                <div class="faq-answer mt-4">
+                    <div class="prose prose-primary text-gray-500">
+                        <p>
+                            We offer a free tier that allows you to complete 3 interviews per month with basic feedback. Our premium plans start at $19.99/month and include unlimited interviews, advanced feedback metrics, personalized coaching recommendations, and access to all industry-specific question banks. We also offer discounted annual plans and student discounts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="mt-16 bg-primary-50 rounded-xl p-8 text-center">
+            <h3 class="text-2xl font-bold text-gray-900">Still have questions?</h3>
+            <p class="mt-2 text-lg text-gray-600 max-w-2xl mx-auto">
+                We're here to help you get the most out of InterviewIQ.
+            </p>
+            <div class="mt-6">
+                <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                    Contact Support
+                    <svg class="ml-2 -mr-1 w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // FAQ accordion functionality
+    document.querySelectorAll('.faq-card').forEach(card => {
+        const button = card.querySelector('button');
+        const answer = card.querySelector('.faq-answer');
+        
+        button.addEventListener('click', () => {
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-card').forEach(otherCard => {
+                if (otherCard !== card) {
+                    otherCard.classList.remove('active');
+                    otherCard.querySelector('button').setAttribute('aria-expanded', 'false');
+                    otherCard.querySelector('.faq-answer').style.maxHeight = '0';
+                }
+            });
+            
+            // Toggle current FAQ
+            card.classList.toggle('active');
+            button.setAttribute('aria-expanded', !isExpanded);
+            answer.style.maxHeight = isExpanded ? '0' : `${answer.scrollHeight}px`;
+        });
+    });
+</script>
+{% endblock %}

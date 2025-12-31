@@ -1,0 +1,42 @@
+{% extends "core/base.html" %}
+
+{% block title %}Upload Resume{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-8">
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden p-6">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6">Upload Your Resume</h1>
+        
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    Resume File (PDF or Word)
+                </label>
+                {{ form.file }}
+                <p class="mt-1 text-sm text-gray-500">We'll analyze your resume to generate personalized interview questions.</p>
+            </div>
+            
+            {% if error %}
+            <div class="bg-red-50 border-l-4 border-red-400 p-4">
+                <div class="flex">
+                    <div class="text-red-400">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-red-700">{{ error }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="flex justify-end">
+                <button type="submit" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
+                    Upload & Analyze
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
