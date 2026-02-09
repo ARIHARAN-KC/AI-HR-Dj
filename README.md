@@ -4,7 +4,7 @@
 
 ## Overview
 
-**InterviewIQ** is an AI-powered interview coaching platform designed to help professionals master their job interviews. It provides personalized feedback, industry-specific practice questions, and real-world scenario simulations through video, audio, or text modes. Built with Django and advanced ML models, it analyzes responses for content, clarity, confidence, and more, adapting to user needs for optimal preparation.
+**IntervIQ** is an AI-powered interview coaching platform designed to help professionals master their job interviews. It provides personalized feedback, industry-specific practice questions, and real-world scenario simulations through video, audio, or text modes. Built with Django and advanced ML models, it analyzes responses for content, clarity, confidence, and more, adapting to user needs for optimal preparation.
 
 Whether you're a junior developer or a senior executive, InterviewIQ equips you with tools like STAR method coaching, progress tracking, and behavioral analysis to land your dream job.
 
