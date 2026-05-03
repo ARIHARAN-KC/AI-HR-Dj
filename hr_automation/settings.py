@@ -70,13 +70,13 @@ WSGI_APPLICATION = 'hr_automation.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('DB_NAME', 'neondb'),
-        'USER': os.getenv('DB_USER', 'neondb_owner'),
-        'PASSWORD': os.getenv('DB_PASSWORD', 'npg_xtosO0VcR6iH'),
-        'HOST': os.getenv('DB_HOST', 'ep-curly-river-a1reoys7-pooler.ap-southeast-1.aws.neon.tech'),
-        'PORT': os.getenv('DB_PORT', '5432'),
+        'NAME': os.getenv('DB_NAME'),
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
+        'HOST': os.getenv('DB_HOST'),
+        'PORT': os.getenv('DB_PORT'),
         'OPTIONS': {
-            'sslmode': os.getenv('DB_SSLMODE', 'require'),  # enable SSL for Neon
+            'sslmode': os.getenv('DB_SSLMODE'),  # enable SSL for Neon
         },
     }
 }
